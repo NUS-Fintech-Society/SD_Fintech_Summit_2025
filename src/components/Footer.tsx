@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { telegramLink } from './summitLinks';
 
 const Footer: React.FC = () => {
   return (
@@ -15,13 +16,13 @@ const Footer: React.FC = () => {
               <Image
                 className="" // Reduced margin-left
                 alt="logo"
-                src="/HomeLogoFull.png"
+                src="/SummitLogo2027.png"
                 width={80} // Adjust dimensions if necessary
                 height={50}
               />
             </Link>
           </div>
-          <a href="https://t.me/+I-SUnalMtPE4NzE1" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+          <a href={telegramLink} target="_blank" rel="noopener noreferrer" aria-label="Telegram">
             <img src="/icons/telegram.svg" alt="Telegram" className="h-6 hover:opacity-60" />
           </a>
           {/* Divider Line */}

@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 
 const Countdown: React.FC = () => {
   const calculateTimeLeft = () => {
-    const summitDate = new Date("2026-01-05T00:00:00");
+    const summitDate = new Date("2027-01-08T00:00:00+08:00");
     const currentTime = new Date();
     const difference = summitDate.getTime() - currentTime.getTime();
 

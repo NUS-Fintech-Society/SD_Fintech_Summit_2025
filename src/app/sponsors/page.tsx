@@ -26,7 +26,7 @@ const Sponsors = () => {
         <div className="p-8 bg-custom-background min-h-screen">
             <h1 className="text-2xl text-center text-white font-bold mb-8">
                 <div className="[text-shadow:_4px_3px_0px_#000000] text-5xl mb-4">
-                    OUR SPONSORS
+                    OUR 2026 SPONSORS
                 </div>
             </h1>
             <div className="flex flex-col lg:flex-row gap-10 justify-center">

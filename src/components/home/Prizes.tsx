@@ -2,9 +2,9 @@ import React from 'react';
 import DoubleCapsuleBanner from '../ui/home/DoubleCapsuleBanner';
 
 const prizes = [
-  { place: '2nd', amount: '$3,000', bg_color: "bg-[#AFAFAF]", text_color: "text-[#AFAFAF]" },
-  { place: '1st', amount: '$5,000', bg_color: "bg-[#CDA538]", text_color: "text-[#CDA538]" },
-  { place: '3rd', amount: '$1,000', bg_color: "bg-[#A46628]", text_color: "text-[#A46628]" },
+  { place: '2nd', amount: '$1,500', bg_color: "bg-[#AFAFAF]", text_color: "text-[#AFAFAF]" },
+  { place: '1st', amount: '$3,000', bg_color: "bg-[#CDA538]", text_color: "text-[#CDA538]" },
+  { place: 'Most Innovative', amount: '$500', bg_color: "bg-[#A46628]", text_color: "text-[#A46628]" },
 ];
 
 const Prizes: React.FC = () => {
@@ -23,7 +23,7 @@ const Prizes: React.FC = () => {
             } w-full sm:w-1/3 bg-gradient-to-b from-[#0C2859] to-[#0C2859]`}
           >
             {/* Place Label */}
-            <div className={`absolute -top-5 ${prize.bg_color} text-[#0C2859] text-lg font-semibold px-4 py-2 rounded-full shadow-md`}>
+            <div className={`absolute -top-5 ${prize.bg_color} text-[#0C2859] text-lg font-semibold whitespace-nowrap px-4 py-2 rounded-full shadow-md`}>
               {prize.place}
             </div>
 
@@ -33,11 +33,6 @@ const Prizes: React.FC = () => {
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Additional Prizes Text */}
-      <div className="text-center mt-8 text-lg font-semibold text-[#FFA200]">
-        We also have up to <span className="text-[#CDA538] font-bold">2000 USDT</span> worth of prizes for the bounty!
       </div>
     </div>
   );

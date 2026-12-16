@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { devpostLink } from "./summitLinks";
 
 const Navbar: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState<"workshops" | "hackathon" | null>(null);
@@ -64,7 +65,7 @@ const Navbar: React.FC = () => {
               <Image
                 className="ml-1" // Reduced margin-left
                 alt="logo"
-                src="/HomeLogoFull.png"
+                src="/SummitLogo2027.png"
                 width={110} // Adjust dimensions if necessary
                 height={60}
               />
@@ -84,7 +85,6 @@ const Navbar: React.FC = () => {
             {isDropdownOpen === "hackathon" && (
               <div className="absolute left-0 top-full mt-1 w-40 bg-blue-400 text-white rounded-lg shadow-lg z-50">
                 <Link href="/#problem-statement" className="block px-4 py-2 hover:bg-nav-backround rounded-lg" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>Problem Statement</Link>
-                <Link href="/#bounty" className="block px-4 py-2 hover:bg-nav-backround rounded-lg" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>Bounty</Link>
                 <Link href="/#prizes" className="block px-4 py-2 hover:bg-nav-backround rounded-lg" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>Prizes</Link>
                 <Link href="/#timeline" className="block px-4 py-2 hover:bg-nav-backround rounded-lg" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>Timeline</Link>
                 <Link href="/#joining" className="block px-4 py-2 hover:bg-nav-backround rounded-lg" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>How to Join</Link>
@@ -95,21 +95,21 @@ const Navbar: React.FC = () => {
           {/* Workshops Dropdown */}
           <div className="hidden lg:block relative flex items-center" onMouseEnter={() => handleMouseEnter("workshops")} onMouseLeave={handleMouseLeave}>
             <button className="text-white font-bold text-lg flex items-center hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
-              WORKSHOPS
+              TALKS
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={`w-4 h-4 ml-2 transform ${isDropdownOpen === "workshops" ? "rotate-180" : "rotate-0"} transition-transform duration-200`}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
             {isDropdownOpen === "workshops" && (
               <div className="absolute left-0 top-full mt-1 w-40 bg-blue-400 text-white rounded-lg shadow-lg z-50">
-                <Link href="/workshops/day1" className="block px-4 py-2 hover:bg-nav-backround rounded-lg" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>5 Jan 2026</Link>
-                <Link href="/workshops/day2" className="block px-4 py-2 hover:bg-nav-backround rounded-lg" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>6 Jan 2026</Link>
+                <Link href="/workshops/day1" className="block px-4 py-2 hover:bg-nav-backround rounded-lg" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>11 Jan 2027</Link>
+                <Link href="/workshops/day2" className="block px-4 py-2 hover:bg-nav-backround rounded-lg" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>12 Jan 2027</Link>
               </div>
             )}
           </div>
 
           <Link href="/panel" className="hidden lg:block text-white font-bold text-lg hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
-            PANEL DISCUSSION
+            DEMO DAY
           </Link>
 
           <Link href="/sponsors" className="hidden lg:block text-white font-bold text-lg hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
@@ -125,8 +125,8 @@ const Navbar: React.FC = () => {
           </Link>
 
           <Link 
-            href="https://docs.google.com/forms/d/e/1FAIpQLSebdk8QY2Yud2X0QPlPVHq3soGeGMprGCNAceTLfevUz632dw/viewform"
-            target="_blank"
+            href={devpostLink || "/#joining"}
+            target={devpostLink ? "_blank" : undefined}
             className="hidden lg:block text-white font-bold text-lg px-4 py-2 border border-white rounded-full hover:bg-white hover:text-nav-backround transition-colors duration-200"
             style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}
           >
@@ -213,12 +213,6 @@ const Navbar: React.FC = () => {
                     Problem Statement
                   </Link>
                   <Link
-                    href="/#bounty"
-                    onClick={() => setIsMenuOpen(false)} className="block px-4 py-2 hover:bg-nav-backround hover:text-gray-200"
-                  >
-                    Bounty
-                  </Link>
-                  <Link
                     href="/#prizes"
                     onClick={() => setIsMenuOpen(false)} className="block px-4 py-2 hover:bg-nav-backround hover:text-gray-200"
                   >
@@ -245,7 +239,7 @@ const Navbar: React.FC = () => {
                 onClick={() => setIsDropdownOpen(isDropdownOpen === "workshops" ? null : "workshops")} // Toggle dropdown on button click
                 onMouseEnter={() => handleMouseEnter("workshops")} // Open on hover
               >
-                WORKSHOPS
+                TALKS
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
@@ -269,13 +263,13 @@ const Navbar: React.FC = () => {
                     href="/workshops/day1"
                     onClick={() => setIsMenuOpen(false)} className="block px-4 py-2 hover:bg-nav-backround hover:text-gray-200"
                   >
-                    5 Jan 2026
+                    11 Jan 2027
                   </Link>
                   <Link
                     href="/workshops/day2"
                     onClick={() => setIsMenuOpen(false)} className="block px-4 py-2 hover:bg-nav-backround hover:text-gray-200"
                   >
-                    6 Jan 2026
+                    12 Jan 2027
                   </Link>
                 </div>
               </div>
@@ -283,7 +277,7 @@ const Navbar: React.FC = () => {
 
             <Link href="/panel" 
             onClick={() => setIsMenuOpen(false)} className="block px-4 py-2 hover:text-gray-200">
-              PANEL DISCUSSION
+              DEMO DAY
             </Link>
 
             <Link href="/sponsors" 
@@ -302,7 +296,8 @@ const Navbar: React.FC = () => {
             </Link>
 
             <Link 
-              href="https://docs.google.com/forms/d/e/1FAIpQLSebdk8QY2Yud2X0QPlPVHq3soGeGMprGCNAceTLfevUz632dw/viewform?usp=header"
+              href={devpostLink || "/#joining"}
+              onClick={() => setIsMenuOpen(false)}
               className="text-white font-bold text-lg px-4 py-2 border border-white rounded-full hover:bg-white hover:text-nav-backround transition-colors duration-200 ml-2"
               style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}
             >
