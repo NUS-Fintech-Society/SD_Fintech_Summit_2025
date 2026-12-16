@@ -33,7 +33,7 @@ const Joining: React.FC = () => {
             </a>
           ) : (
             <span className="inline-block px-6 py-2 bg-[#D9D9D9] text-[#0B2858] text-center font-semibold rounded-lg">
-              Registrations open 18 December 2026
+              Registrations open 20 December 2026
             </span>
           )}
           <a

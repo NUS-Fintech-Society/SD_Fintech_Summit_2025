@@ -80,7 +80,7 @@ export const mockData: Record<
     {
       question: "How do we sign up for the hackathon?",
       answer:
-        `Registration for the NUS Fintech Summit 2027 hackathon is open from 18 December 2026 to 7 January 2027. You may sign up individually or as a team via our devpost. ${devpostText}`,
+        `Registration for the NUS Fintech Summit 2027 hackathon is open from 20 December 2026 to 7 January 2027. You may sign up individually or as a team via our devpost. ${devpostText}`,
     },
     {
       question: "Will the hackathon be conducted remotely?",

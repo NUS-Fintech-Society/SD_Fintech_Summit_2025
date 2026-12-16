@@ -2,8 +2,8 @@ import React from 'react';
 import DoubleCapsuleBanner from '../ui/home/DoubleCapsuleBanner';
 
 const prizes = [
-  { place: '2nd', amount: '$1,500', bg_color: "bg-[#AFAFAF]", text_color: "text-[#AFAFAF]" },
-  { place: '1st', amount: '$3,000', bg_color: "bg-[#CDA538]", text_color: "text-[#CDA538]" },
+  { place: '2nd', amount: '$1,000', bg_color: "bg-[#AFAFAF]", text_color: "text-[#AFAFAF]" },
+  { place: '1st', amount: '$2,000', bg_color: "bg-[#CDA538]", text_color: "text-[#CDA538]" },
   { place: 'Most Innovative', amount: '$500', bg_color: "bg-[#A46628]", text_color: "text-[#A46628]" },
 ];
 

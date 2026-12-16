@@ -13,7 +13,7 @@ const timelineItems: TimelineItemType[] = [
   {
     title: "Registrations Open",
     description: "Open for both individual and team sign-ups.",
-    date: "18 DEC 2026",
+    date: "20 DEC 2026",
   },
   {
     title: "Registrations Close",
