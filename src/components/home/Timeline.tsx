@@ -12,7 +12,7 @@ type TimelineItemType = {
 const timelineItems: TimelineItemType[] = [
   {
     title: "Registrations Open",
-    description: "Open for both individual and team sign-ups.",
+    description: "Open for teams of 2-3 members.",
     date: "20 DEC 2026",
   },
   {
@@ -26,8 +26,8 @@ const timelineItems: TimelineItemType[] = [
     date: "08 JAN 2027",
   },
   {
-    title: "Panel Discussions & Talks",
-    description: "Two days of panel discussions and talks.",
+    title: "Workshops, Panel Discussions & Talks",
+    description: "Two days of workshops, panel discussions and talks.",
     date: "11-12 JAN 2027",
   },
   {

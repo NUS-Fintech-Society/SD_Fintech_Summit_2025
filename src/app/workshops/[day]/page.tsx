@@ -22,7 +22,7 @@ export default async function Page({ params }: { params: { day: string } }) {
       {/* Workshops Section */}
       <h2 className="text-xl text-center text-white font-semibold mb-4">
         <div className="[text-shadow:_4px_3px_0px_#000000] text-3xl">
-          {"PANEL DISCUSSIONS & TALKS"}
+          {"WORKSHOPS, PANEL DISCUSSIONS & TALKS"}
         </div>
       </h2>
       {workshops.length > 0 ? (

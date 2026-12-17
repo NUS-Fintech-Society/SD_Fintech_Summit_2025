@@ -52,7 +52,7 @@ export default function Page() {
           className="text-4xl lg:text-5xl mb-4 md:mb-6 lg:mb-8 mt-8 font-bold"
           style={{ color: "#6c93d6" }}
         >
-          Panel Discussions & Talks
+          Workshops, Panel Discussions & Talks
         </h2>
         <FaqAccordion items={mockData.workshops} />
         <h2

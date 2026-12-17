@@ -80,7 +80,7 @@ export const mockData: Record<
     {
       question: "How do we sign up for the hackathon?",
       answer:
-        `Registration for the NUS Fintech Summit 2027 hackathon is open from 20 December 2026 to 7 January 2027. You may sign up individually or as a team via our devpost. ${devpostText}`,
+        `Registration for the NUS Fintech Summit 2027 hackathon is open from 20 December 2026 to 7 January 2027. Please sign up as a team of 2-3 members via our devpost. ${devpostText}`,
     },
     {
       question: "Will the hackathon be conducted remotely?",
@@ -112,18 +112,18 @@ export const mockData: Record<
       answer: "Sign-up details will be released on this website.",
     },
     {
-      question: "When are the panel discussions and talks?",
+      question: "When are the workshops, panel discussions and talks?",
       answer:
         "They will be held on 11 and 12 January 2027.",
     },
     {
-      question: "Are the panel discussions and talks compulsory for hackathon participants?",
+      question: "Are the workshops, panel discussions and talks compulsory for hackathon participants?",
       answer:
-        "The panel discussions and talks are not compulsory for hackathon participants. These are meant to provide participants with insights on the developments within the Fintech space.",
+        "The workshops, panel discussions and talks are not compulsory for hackathon participants. These are meant to provide participants with insights on the developments within the Fintech space.",
     },
     {
       question:
-        "If I am not participating in the hackathon, can I still sign up for any of the panel discussions and talks?",
+        "If I am not participating in the hackathon, can I still sign up for any of the workshops, panel discussions and talks?",
       answer:
         "Yes, they are open to all tertiary students and public.",
     },

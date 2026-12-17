@@ -76,7 +76,7 @@ const Navbar: React.FC = () => {
 
           {/* Hackathon Dropdown */}
           <div className="hidden lg:block relative flex items-center" onMouseEnter={() => handleMouseEnter("hackathon")} onMouseLeave={handleMouseLeave}>
-            <button className="text-white font-bold text-lg flex items-center hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
+            <button className="text-white font-bold text-base xl:text-lg flex items-center hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
               HACKATHON
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={`w-4 h-4 ml-2 transform ${isDropdownOpen === "workshops" ? "rotate-180" : "rotate-0"} transition-transform duration-200`}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
@@ -94,8 +94,8 @@ const Navbar: React.FC = () => {
 
           {/* Workshops Dropdown */}
           <div className="hidden lg:block relative flex items-center" onMouseEnter={() => handleMouseEnter("workshops")} onMouseLeave={handleMouseLeave}>
-            <button className="text-white font-bold text-lg flex items-center hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
-              TALKS
+            <button className="text-white font-bold text-base xl:text-lg flex items-center hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
+              WORKSHOPS
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className={`w-4 h-4 ml-2 transform ${isDropdownOpen === "workshops" ? "rotate-180" : "rotate-0"} transition-transform duration-200`}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
@@ -108,26 +108,26 @@ const Navbar: React.FC = () => {
             )}
           </div>
 
-          <Link href="/panel" className="hidden lg:block text-white font-bold text-lg hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
+          <Link href="/panel" className="hidden lg:block whitespace-nowrap text-white font-bold text-base xl:text-lg hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
             DEMO DAY
           </Link>
 
-          <Link href="/sponsors" className="hidden lg:block text-white font-bold text-lg hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
+          <Link href="/sponsors" className="hidden lg:block whitespace-nowrap text-white font-bold text-base xl:text-lg hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
             SPONSORS
           </Link>
 
-          <Link href="/about" className="hidden lg:block text-white font-bold text-lg hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
+          <Link href="/about" className="hidden lg:block whitespace-nowrap text-white font-bold text-base xl:text-lg hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
             ABOUT
           </Link>
 
-          <Link href="/faq" className="hidden lg:block text-white font-bold text-lg hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
+          <Link href="/faq" className="hidden lg:block whitespace-nowrap text-white font-bold text-base xl:text-lg hover:text-gray-200" style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}>
             FAQ
           </Link>
 
           <Link 
             href={devpostLink || "/#joining"}
             target={devpostLink ? "_blank" : undefined}
-            className="hidden lg:block text-white font-bold text-lg px-4 py-2 border border-white rounded-full hover:bg-white hover:text-nav-backround transition-colors duration-200"
+            className="hidden lg:block whitespace-nowrap text-white font-bold text-base xl:text-lg px-4 py-2 border border-white rounded-full hover:bg-white hover:text-nav-backround transition-colors duration-200"
             style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.3)" }}
           >
             REGISTRATION
@@ -239,7 +239,7 @@ const Navbar: React.FC = () => {
                 onClick={() => setIsDropdownOpen(isDropdownOpen === "workshops" ? null : "workshops")} // Toggle dropdown on button click
                 onMouseEnter={() => handleMouseEnter("workshops")} // Open on hover
               >
-                TALKS
+                WORKSHOPS
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
