@@ -13,13 +13,13 @@ const Joining: React.FC = () => {
           Teams will first register for the hackathon and choose the track they wish to join.
         </p>
         <p className="text-justify text-[#FFA200] mb-4">
-          To participate, you may form teams of 2-3 members. Register via the {devpostLink ? <a href={devpostLink} target="_blank" rel="noopener noreferrer" className="underline">Fintech Summit 2027 hackathon devpost</a> : "Fintech Summit 2027 hackathon devpost (link TBC)"}. Additionally, you are required to create a devpost account at <a href="https://devpost.com" target="_blank" rel="noopener noreferrer" className="underline">devpost.com</a>. Kindly ensure that your account is created with the same email in the registration for verification purposes.
+          To participate, you may form teams of 2-3 members. Additionally, every member is required to create a devpost account at <a href="https://devpost.com" target="_blank" rel="noopener noreferrer" className="underline">devpost.com</a> and join via the {devpostLink ? <a href={devpostLink} target="_blank" rel="noopener noreferrer" className="underline">Fintech Summit 2027 hackathon devpost site</a> : "Fintech Summit 2027 hackathon devpost site (LINK TBC)"}.
         </p>
         <p className="text-justify text-[#FFA200] mb-4">
-          After creating a devpost account, they may visit the {devpostLink ? <a href={devpostLink} target="_blank" rel="noopener noreferrer" className="underline">hackathon devpost site</a> : "hackathon devpost site"} where there will be an option to join the hackathon. For more details and general help, participants may refer to the <a href="https://help.devpost.com/collection/7-devpost-hackathon-participants" target="_blank" rel="noopener noreferrer" className="underline">devpost help centre</a> for hackathon participants.
+          For more details and general help, participants may refer to the <a href="https://help.devpost.com/collection/7-devpost-hackathon-participants" target="_blank" rel="noopener noreferrer" className="underline">devpost help centre</a> for hackathon participants.
         </p>
         <p className="text-justify text-[#FFA200] mb-4">
-          Shortlisted teams will be announced during Demo Day on 13th January and will have to present their prototypes to our sponsor judges.
+          Shortlisted finalist teams will be announced during Demo Day on 13th January and will get the chance to present their prototypes to our sponsor judges.
         </p>
         <div className="flex flex-col md:flex-row gap-4 lg:gap-8 justify-center text-center items-center">
           {devpostLink ? (
