@@ -2,7 +2,6 @@
 import React from "react";
 import Header from "@/components/home/Header";
 import ProblemStatement from "@/components/home/ProblemStatement";
-import Bounty from "@/components/home/Bounty";
 import Prizes from "@/components/home/Prizes";
 import Timeline from "@/components/home/Timeline";
 import DownloadButton from "@/components/home/DownloadButton";
@@ -17,8 +16,6 @@ const HomePage: React.FC = () => {
         <Header />
         <div id="problem-statement" />
         <ProblemStatement />
-        <div id="bounty" />
-        <Bounty />
         <div id="prizes" />
         <Prizes />
         <div id="timeline" />

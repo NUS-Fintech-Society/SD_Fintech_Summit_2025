@@ -10,7 +10,7 @@ const Header: React.FC = () => {
       {/* Image Container */}
       <div className="w-full h-full lg:w-[45%] flex justify-center items-end lg:justify-start lg:mb-0">
         <Image
-          src="/HomeLogoFull.png"
+          src="/SummitLogo2027.png"
           alt="Fintech Summit Logo"
           width={700}
           height={700}
@@ -36,7 +36,7 @@ const Header: React.FC = () => {
       `,
             }}
           >
-            2026
+            2027
           </span>
         </h1>
 
@@ -45,7 +45,7 @@ const Header: React.FC = () => {
         <Countdown />
 
         <p className="text-md md:text-lg font-semibold text-[#BBC49A] text-center mb-8">
-          5th - 9th January 2026 @ National University of Singapore
+          8th - 13th January 2027 @ National University of Singapore
         </p>
       </div>
     </div>
