@@ -16,8 +16,7 @@ const Sponsors = () => {
         { name: "Helicap", imgSrc: "/sponsors/Helicap.png", link: "https://www.helicap.com" },
         { name: "Open Government Products", imgSrc: "/sponsors/OpenGovernmentProducts.png", link: "https://www.open.gov.sg" },
         { name: "021Lab", imgSrc: "/sponsors/021Lab.png", link: "https://021lab.xyz" },
-        // TODO: name and website of this sponsor to be confirmed
-        { name: "Community sponsor", imgSrc: "/sponsors/CommunityT.png" },
+        { name: "Team1", imgSrc: "/sponsors/Team1.png", link: "https://www.team1.network" },
         { name: "Aspire", imgSrc: "/sponsors/Aspire.png", link: "https://aspireapp.com" },
         { name: "GIG DAO", imgSrc: "/sponsors/Gigdao.png", link: "https://www.gigdao.io" },
         { name: "eFinancialCareers", imgSrc: "/sponsors/eFinancialCareers.png", link: "https://www.efinancialcareers.sg" },
