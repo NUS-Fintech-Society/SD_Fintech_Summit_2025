@@ -4,7 +4,18 @@ import { FaPlus, FaMinus, FaMinusCircle, FaPlusCircle } from "react-icons/fa";
 import { FAQItemProps } from "./FAQItem";
 import { devpostLink } from "../summitLinks";
 
-const devpostText = devpostLink ? `(${devpostLink})` : "(Link TBC)";
+const devpostUrl = devpostLink || "https://nus-fintech-summit-2027.devpost.com/";
+const devpostLinkText = devpostLink ? `(${devpostLink})` : devpostUrl;
+const devpostNote = (
+  <a
+    href={devpostUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-blue-700 underline hover:text-blue-900"
+  >
+    {devpostLinkText}
+  </a>
+);
 
 export const FaqAccordion = ({ items }: { items: FAQItemProps[] }) => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -57,8 +68,12 @@ export const mockData: Record<
   openingCeremony: [
     {
       question: "How do we sign up?",
-      answer:
-        `You are automatically registered for Opening Day after signing up for the hackathon via our devpost event page. ${devpostText}`,
+      answer: (
+        <>
+          You are automatically registered for Opening Day after signing up
+          for the hackathon via our devpost event page. {devpostNote}
+        </>
+      ),
     },
     {
       question: "What can I expect for the virtual opening day?",
@@ -79,8 +94,13 @@ export const mockData: Record<
     },
     {
       question: "How do we sign up for the hackathon?",
-      answer:
-        `Registration for the NUS Fintech Summit 2027 hackathon is open from 20 December 2026 to 7 January 2027. Please sign up as a team of 2-3 members via our devpost. ${devpostText}`,
+      answer: (
+        <>
+          Registration for the NUS Fintech Summit 2027 hackathon is open from
+          20 December 2026 to 7 January 2027. Please sign up as a team of 2-3
+          members via our devpost. {devpostNote}
+        </>
+      ),
     },
     {
       question: "Will the hackathon be conducted remotely?",
@@ -89,12 +109,20 @@ export const mockData: Record<
     },
     {
       question: "Where do we submit our files for the hackathon?",
-      answer: `You may submit your files via our devpost by 12 January 2027, 11:59 PM SGT. ${devpostText}`,
+      answer: (
+        <>
+          You may submit your files via our devpost by 12 January 2027, 11:59
+          PM SGT. {devpostNote}
+        </>
+      ),
     },
     {
       question: "What is the judging criteria and submission requirements?",
-      answer:
-        `You may refer to our devpost. ${devpostText}`,
+      answer: (
+        <>
+          You may refer to our devpost. {devpostNote}
+        </>
+      ),
     },
     {
       question: "What does it cost?",
@@ -136,7 +164,12 @@ export const mockData: Record<
   demo: [
     {
       question: "How do we sign up?",
-      answer: `You are automatically registered for Demo Day after signing up for the hackathon via our devpost event page. ${devpostText}`,
+      answer: (
+        <>
+          You are automatically registered for Demo Day after signing up for
+          the hackathon via our devpost event page. {devpostNote}
+        </>
+      ),
     },
     {
       question:
