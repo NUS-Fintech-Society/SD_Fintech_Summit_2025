@@ -20,6 +20,7 @@ const Sponsors = () => {
         { name: "Aspire", imgSrc: "/sponsors/Aspire.png", link: "https://aspireapp.com" },
         { name: "GIG DAO", imgSrc: "/sponsors/Gigdao.png", link: "https://www.gigdao.io" },
         { name: "eFinancialCareers", imgSrc: "/sponsors/eFinancialCareers.png", link: "https://www.efinancialcareers.sg" },
+        { name: "SeeGrowth", imgSrc: "/sponsors/Seegrowth.png", link: "https://www.seegrowth.org/" },
     ];
 
     return (
