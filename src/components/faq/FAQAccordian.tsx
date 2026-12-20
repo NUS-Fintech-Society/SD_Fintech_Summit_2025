@@ -58,19 +58,19 @@ export const mockData: Record<
     {
       question: "How do we sign up?",
       answer:
-        "You can indicate your attendance during registration.",
+        `You are automatically registered for Opening Day after signing up for the hackathon via our devpost event page. ${devpostText}`,
     },
     {
       question: "What can I expect for the virtual opening day?",
       answer:
-        "The opening day will be held virtually on 8 January 2027. The hackathon problem statements will be released on the same day.",
+        "The opening day will be held virtually on 8 January 2027. The hackathon problem statements will be released on the same day. More information will be released closer to the date.",
     },
   ],
   hackathon: [
     {
       question: "Who is eligible to take part in the hackathon?",
       answer:
-        "NUS Fintech Summit 2027 is open to all tertiary students across the globe.",
+        "NUS Fintech Summit 2027 is open to all tertiary students in Singapore.",
     },
     {
       question: "Are there any requirements for the hackathon team formation?",
@@ -80,12 +80,12 @@ export const mockData: Record<
     {
       question: "How do we sign up for the hackathon?",
       answer:
-        `Registration for the NUS Fintech Summit 2027 hackathon is open from 20 December 2026 to 7 January 2027. Please sign up as a team of 2-3 members via our devpost. ${devpostText}`,
+        `Registration for the NUS Fintech Summit 2027 hackathon is open from 21 December 2026 to 7 January 2027. Please sign up as a team of 2-3 members via our devpost. ${devpostText}`,
     },
     {
       question: "Will the hackathon be conducted remotely?",
       answer:
-        "The hackathon will be conducted remotely with the exception of demo day on 13 January 2027. International finalists are encouraged, if possible, to be present physically.",
+        "The hackathon will be in a hybrid format. Opening Day on 8th January will be held remotely whereas the talks on 11-12th January and Demo Day on 13th January will be held in person. All hackathon finalists must be physically present on 13th January 2027 for Demo Day.",
     },
     {
       question: "Where do we submit our files for the hackathon?",
@@ -103,29 +103,29 @@ export const mockData: Record<
     {
       question: "Who do we reach out to if we have more enquiries?",
       answer:
-        "If you have any further questions, you can contact us via nusfintech.ops@gmail.com.",
+        "If you have any further questions, you may contact us via nusfintech.ops@gmail.com or raise the question inside the official NUS Fintech Summit 2027 Telegram group, under the 'QnA' tab.",
     },
   ],
   workshops: [
     {
       question: "How do we sign-up?",
-      answer: "Sign-up details will be released on this website.",
+      answer: "Sign-up details will be released on this website, under the 'Workshops' tab.",
     },
     {
       question: "When are the workshops, panel discussions and talks?",
       answer:
-        "They will be held on 11 and 12 January 2027.",
+        "They will be held on 11th and 12th January 2027.",
     },
     {
       question: "Are the workshops, panel discussions and talks compulsory for hackathon participants?",
       answer:
-        "The workshops, panel discussions and talks are not compulsory for hackathon participants. These are meant to provide participants with insights on the developments within the Fintech space.",
+        "The workshops, panel discussions and talks are not compulsory. These are meant to provide participants with insights on the developments within the Fintech space.",
     },
     {
       question:
         "If I am not participating in the hackathon, can I still sign up for any of the workshops, panel discussions and talks?",
       answer:
-        "Yes, they are open to all tertiary students and public.",
+        "Yes, they are open to all tertiary students and the public.",
     },
     {
       question: "How many sessions can I sign up for?",
@@ -136,13 +136,13 @@ export const mockData: Record<
   demo: [
     {
       question: "How do we sign up?",
-      answer: "Sign-up links will be made available on our Linktree!",
+      answer: `You are automatically registered for Demo Day after signing up for the hackathon via our devpost event page. ${devpostText}`,
     },
     {
       question:
-        "Must all hackathon finalists be physically present at the venue?",
+        "Must all hackathon participants be physically present at the venue?",
       answer:
-        "Yes, all finalist teams must be physically present on 13 January 2027 for Final Demo Day presentations. Finalists will be announced on Demo Day.",
+        "Yes, all hackathon participants must be physically present on 13 January 2027 for Demo Day. Finalists will be announced on Demo Day.",
     },
   ],
   afterEventParty: [
