@@ -35,7 +35,7 @@ const Joining: React.FC = () => {
             <button
               type="button"
               disabled
-              title="Registrations open 20 December 2026"
+              title="Registrations open 21 December 2026"
               className="inline-block px-6 py-2 bg-[#D9D9D9] text-[#0B2858] text-center font-semibold rounded-lg cursor-not-allowed"
             >
               Register Here

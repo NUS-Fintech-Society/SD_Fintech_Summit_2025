@@ -97,7 +97,7 @@ export const mockData: Record<
       answer: (
         <>
           Registration for the NUS Fintech Summit 2027 hackathon is open from
-          20 December 2026 to 7 January 2027. Please sign up as a team of 2-3
+          21 December 2026 to 7 January 2027. Please sign up as a team of 2-3
           members via our devpost. {devpostNote}
         </>
       ),
