@@ -2,7 +2,7 @@
 
 // Devpost page of the 2027 hackathon, also used for registration. Leave it
 // empty ("") until it is ready: until then the "Register Here" button is greyed out.
-export const devpostLink = "";
+export const devpostLink = "https://nus-fintech-summit-2027.devpost.com/";
 
 // The society's public community channel.
 export const telegramLink = "https://t.me/nusfintechpublic";

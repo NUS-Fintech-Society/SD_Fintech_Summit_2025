@@ -13,7 +13,7 @@ const Joining: React.FC = () => {
           Teams will first register for the hackathon and choose the track they wish to join.
         </p>
         <p className="text-justify text-[#FFA200] mb-4">
-          To participate, you may form teams of 2-3 members. Additionally, every member is required to create a devpost account at <a href="https://devpost.com" target="_blank" rel="noopener noreferrer" className="underline">devpost.com</a> and join via the {devpostLink ? <a href={devpostLink} target="_blank" rel="noopener noreferrer" className="underline">Fintech Summit 2027 hackathon devpost site</a> : "Fintech Summit 2027 hackathon devpost site (LINK TBC)"}.
+          To participate, you may form teams of 2-3 members. Additionally, every member is required to create a devpost account at <a href="https://devpost.com" target="_blank" rel="noopener noreferrer" className="underline">devpost.com</a> and join via the {devpostLink ? <a href={devpostLink} target="_blank" rel="noopener noreferrer" className="underline">Fintech Summit 2027 hackathon devpost site</a> : "Fintech Summit 2027 hackathon devpost site"}.
         </p>
         <p className="text-justify text-[#FFA200] mb-4">
           For more details and general help, participants may refer to the <a href="https://help.devpost.com/collection/7-devpost-hackathon-participants" target="_blank" rel="noopener noreferrer" className="underline">devpost help centre</a> for hackathon participants.
