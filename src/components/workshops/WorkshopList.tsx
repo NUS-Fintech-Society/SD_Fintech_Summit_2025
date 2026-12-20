@@ -14,6 +14,7 @@ const WorkshopList: React.FC<WorkshopListProps> = ({ workshops }) => {
           key={index}
           date={workshop.date}
           time={workshop.time}
+          venue={workshop.venue}
           imageAlt={workshop.imageAlt}
           imageSrc={workshop.imageSrc}
           description={workshop.description}
@@ -22,6 +23,8 @@ const WorkshopList: React.FC<WorkshopListProps> = ({ workshops }) => {
           title={workshop.title}
           company={workshop.company}
           speakers={workshop.speakers}
+          learningObjectives={workshop.learningObjectives}
+          expectedOutcomes={workshop.expectedOutcomes}
           disabled={workshop.disabled}
         />
       ))}
