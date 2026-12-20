@@ -1,14 +1,59 @@
 import React from "react";
 import DoubleCapsuleBanner from "../ui/home/DoubleCapsuleBanner";
 
+const PLACEHOLDER_TEXT = "To be released on 8 January 2027.";
+
+interface CompanyProblemSectionProps {
+  name: string;
+  logoSrc: string;
+  statements: string[];
+}
+
+const CompanyProblemSection: React.FC<CompanyProblemSectionProps> = ({
+  name,
+  logoSrc,
+  statements,
+}) => {
+  return (
+    <div className="flex flex-col items-center w-full sm:w-10/12 lg:w-5/12 bg-[#F9F9F9] rounded-md shadow-md border-2 border-[#E5E5E5] p-6 space-y-4">
+      <div className="relative w-full h-20 max-w-[200px]">
+        <img src={logoSrc} alt={name} className="object-contain w-full h-full" />
+      </div>
+      <span className="text-[#0B2858] text-lg font-bold">{name}</span>
+      <div className="w-full space-y-3">
+        {statements.map((statement, i) => (
+          <div
+            key={i}
+            className="bg-[#D9D9D9] w-full min-h-28 rounded-md p-4 text-lg leading-relaxed text-[#0B2858] shadow-md flex flex-col items-center justify-center text-center"
+          >
+            {statements.length > 1 && (
+              <span className="font-semibold mb-1">
+                Problem Statement {i + 1}
+              </span>
+            )}
+            <span>{statement}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const ProblemStatement: React.FC = () => {
   return (
     <div className="flex flex-col items-center justify-center p-4 my-4">
       <DoubleCapsuleBanner title="Problem Statement" />
-      <div className="flex flex-col items-center justify-center space-y-3 w-full mt-12"> 
-        <div className="bg-[#D9D9D9] w-full sm:w-10/12 lg:w-9/12 min-h-28 rounded-md p-4 text-lg leading-relaxed text-[#0B2858] shadow-md flex items-center justify-center text-center">
-          To be released on 8 January 2027.
-        </div>
+      <div className="flex flex-col lg:flex-row items-stretch justify-center gap-6 w-full mt-12">
+        <CompanyProblemSection
+          name="Ripple"
+          logoSrc="/sponsors/RippleTrimmed.png"
+          statements={[PLACEHOLDER_TEXT, PLACEHOLDER_TEXT]}
+        />
+        <CompanyProblemSection
+          name="Tiger Brokers"
+          logoSrc="/sponsors/TigerBrokers.png"
+          statements={[PLACEHOLDER_TEXT]}
+        />
       </div>
     </div>
   );
