@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { FaChevronDown, FaChevronUp, FaStore } from "react-icons/fa";
+import Reveal from "../ui/Reveal";
 import {
   demoDaySchedule,
   spanningScheduleItems,
@@ -36,8 +37,9 @@ const DemoDaySchedule: React.FC = () => {
       </div>
 
       {demoDaySchedule.map((row, index) => (
-        <div
+        <Reveal
           key={row.time + index}
+          delay={index * 80}
           style={{ gridColumn: 1, gridRow: index + 1 }}
           className="relative pl-8 pb-8 last:pb-0"
         >
@@ -57,7 +59,7 @@ const DemoDaySchedule: React.FC = () => {
               return (
                 <div
                   key={cell.id}
-                  className="bg-white rounded-md shadow-md overflow-hidden"
+                  className="bg-white rounded-md shadow-md overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl"
                 >
                   <div
                     className={`flex items-center gap-3 p-4 ${
@@ -105,7 +107,7 @@ const DemoDaySchedule: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </Reveal>
       ))}
 
       {spanningScheduleItems.map((span) => {
@@ -113,15 +115,16 @@ const DemoDaySchedule: React.FC = () => {
         const endIndex = findRowIndex(span.spanToId);
 
         return (
-          <div
+          <Reveal
             key={span.id}
+            delay={startIndex * 80}
             style={{
               gridColumn: 2,
               gridRow: `${startIndex + 1} / ${endIndex + 2}`,
             }}
             className="relative flex justify-center py-1"
           >
-            <div className="w-full rounded-2xl bg-gradient-to-b from-[#FDCF03] to-[#FFA200] shadow-[0_4px_10px_rgba(0,0,0,0.4)] flex flex-col items-center justify-center gap-3 py-4">
+            <div className="w-full rounded-2xl bg-gradient-to-b from-[#FDCF03] to-[#FFA200] shadow-[0_4px_10px_rgba(0,0,0,0.4)] flex flex-col items-center justify-center gap-3 py-4 transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_18px_rgba(0,0,0,0.5)]">
               <FaStore className="text-[#102A71] text-2xl shrink-0" />
               <span
                 className="text-sm font-bold text-[#102A71] text-center leading-tight whitespace-nowrap"
@@ -130,7 +133,7 @@ const DemoDaySchedule: React.FC = () => {
                 {span.title} &middot; {span.time}
               </span>
             </div>
-          </div>
+          </Reveal>
         );
       })}
     </div>

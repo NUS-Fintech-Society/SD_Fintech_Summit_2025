@@ -6,9 +6,10 @@ interface RevealProps {
   children: React.ReactNode;
   delay?: number;
   className?: string;
+  style?: React.CSSProperties;
 }
 
-const Reveal: React.FC<RevealProps> = ({ children, delay = 0, className }) => {
+const Reveal: React.FC<RevealProps> = ({ children, delay = 0, className, style }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -36,7 +37,7 @@ const Reveal: React.FC<RevealProps> = ({ children, delay = 0, className }) => {
       className={`transition-all duration-700 ease-out ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
       } ${className ?? ""}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ ...style, transitionDelay: `${delay}ms` }}
     >
       {children}
     </div>
