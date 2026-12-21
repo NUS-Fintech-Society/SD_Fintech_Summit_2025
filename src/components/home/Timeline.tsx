@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 type TimelineItemType = {
   title: string;
   description: string;
+  note?: string;
   date: string;
   link?: string;
 };
@@ -39,6 +40,7 @@ const timelineItems: TimelineItemType[] = [
     title: "Demo Day",
     description:
       "Hackathon judging & finalist selection (finalists to be announced on Demo Day)\nPanel sharings\nFinalist presentations & judging\nPrize presentation\nSponsor booths",
+    note: "*Lunch will be provided for all participants on Demo Day",
     date: "13 JAN 2027",
   },
 ];
@@ -105,6 +107,11 @@ const Timeline = () => {
                   {item.title}
                 </div>
                 <div className="text-slate-500 mb-4 whitespace-pre-line">{item.description}</div>
+                {item.note && (
+                  <div className="text-slate-500 text-sm italic -mt-2 mb-4">
+                    {item.note}
+                  </div>
+                )}
               </div>
             </div>
           ))}
