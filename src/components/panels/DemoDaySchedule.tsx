@@ -22,8 +22,7 @@ const DemoDaySchedule: React.FC = () => {
 
   return (
     <div
-      className="grid gap-x-4 sm:gap-x-6 w-full"
-      style={{ gridTemplateColumns: "1fr 110px" }}
+      className="grid gap-x-3 sm:gap-x-6 w-full grid-cols-[minmax(0,1fr)_56px] sm:grid-cols-[minmax(0,1fr)_110px]"
     >
       {/* Continuous connecting line behind the sequential rows */}
       <div
@@ -41,14 +40,14 @@ const DemoDaySchedule: React.FC = () => {
           key={row.time + index}
           delay={index * 80}
           style={{ gridColumn: 1, gridRow: index + 1 }}
-          className="relative pl-8 pb-8 last:pb-0"
+          className="relative pl-8 pb-8 last:pb-0 min-w-0"
         >
           <span className="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-[#F5A202] ring-4 ring-[#102A71]" />
 
           <p className="text-sm font-bold text-[#F5A202] mb-1">{row.time}</p>
 
           <div
-            className={`grid gap-3 ${
+            className={`grid gap-3 min-w-0 ${
               row.cells.length > 1 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
             }`}
           >
@@ -71,10 +70,10 @@ const DemoDaySchedule: React.FC = () => {
                       <img
                         src={cell.logoSrc}
                         alt={cell.title}
-                        className="h-8 w-20 object-contain shrink-0"
+                        className="h-8 w-14 sm:w-20 object-contain shrink-0"
                       />
                     )}
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0 break-words">
                       <p className="font-bold text-[#0B2858]">{cell.title}</p>
                       {cell.note && (
                         <p className="text-sm text-gray-600">{cell.note}</p>
@@ -122,7 +121,7 @@ const DemoDaySchedule: React.FC = () => {
               gridColumn: 2,
               gridRow: `${startIndex + 1} / ${endIndex + 2}`,
             }}
-            className="relative flex justify-center py-1"
+            className="relative flex justify-center py-1 min-w-0"
           >
             <div className="w-full rounded-2xl bg-gradient-to-b from-[#FDCF03] to-[#FFA200] shadow-[0_4px_10px_rgba(0,0,0,0.4)] flex flex-col items-center justify-center gap-3 py-4 transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_18px_rgba(0,0,0,0.5)]">
               <FaStore className="text-[#102A71] text-2xl shrink-0" />
