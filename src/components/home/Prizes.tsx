@@ -11,7 +11,7 @@ const Prizes: React.FC = () => {
   return (
     <div className="flex flex-col items-center justify-center p-4 my-8">
       {/* Section Title */}
-      <DoubleCapsuleBanner title="Prizes" />
+      <DoubleCapsuleBanner title="Prizes per Track" />
 
       {/* Prizes Container */}
       <div className="flex flex-col sm:flex-row items-center justify-center w-full max-w-2xl mt-8 space-y-0 sm:space-y-0 sm:space-x-4">
