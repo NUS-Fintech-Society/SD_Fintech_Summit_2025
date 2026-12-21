@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Reveal from "../ui/Reveal";
 
 export interface Sponsor {
   name: string;
@@ -13,7 +14,7 @@ interface SponsorListProps {
 }
 
 const cardClass =
-  "flex justify-center items-center group block bg-[#F9F9F9] p-6 rounded-md shadow-xs overflow-hidden border-2 border-[#E5E5E5] hover:border-[#F5A202] transition-all duration-[600ms]";
+  "flex justify-center items-center group block bg-[#F9F9F9] p-6 rounded-md shadow-xs overflow-hidden border-2 border-[#E5E5E5] hover:border-[#F5A202] hover:shadow-xl hover:scale-105 transition-all duration-300";
 
 const SponsorList: React.FC<SponsorListProps> = ({ sponsors, twoColumns }) => {
   return (
@@ -24,19 +25,23 @@ const SponsorList: React.FC<SponsorListProps> = ({ sponsors, twoColumns }) => {
             <img
               src={sponsor.imgSrc}
               alt={sponsor.name}
-              className="object-contain w-full h-full" 
+              className="object-contain w-full h-full"
             />
           </div>
         );
 
-        return sponsor.link ? (
-          <Link key={index} href={sponsor.link} className={cardClass}>
-            {logo}
-          </Link>
-        ) : (
-          <div key={index} className={cardClass}>
-            {logo}
-          </div>
+        return (
+          <Reveal key={index} delay={index * 60}>
+            {sponsor.link ? (
+              <Link href={sponsor.link} className={cardClass}>
+                {logo}
+              </Link>
+            ) : (
+              <div className={cardClass}>
+                {logo}
+              </div>
+            )}
+          </Reveal>
         );
       })}
     </div>

@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState } from 'react';
+import Reveal from '../ui/Reveal';
 
 type TimelineItemType = {
   title: string;
-  description: string;
+  description: string[];
+  note?: string;
   date: string;
   link?: string;
 };
@@ -12,33 +14,39 @@ type TimelineItemType = {
 const timelineItems: TimelineItemType[] = [
   {
     title: "Registrations Open",
-    description: "Open for teams of 2-3 members.",
-    date: "20 DEC 2026",
+    description: ["Open for teams of 2-3 members."],
+    date: "21 DEC 2026",
   },
   {
     title: "Registrations Close",
-    description: "Last day to sign up for the hackathon.",
+    description: ["Last day to sign up for the hackathon."],
     date: "07 JAN 2027",
   },
   {
     title: "Virtual Opening Day",
-    description: "Hackathon problem statements released.",
+    description: ["Hackathon problem statements released."],
     date: "08 JAN 2027",
   },
   {
     title: "Workshops, Panel Discussions & Talks",
-    description: "Two days of workshops, panel discussions and talks.",
+    description: ["Two days of workshops, panel discussions and talks."],
     date: "11-12 JAN 2027",
   },
   {
     title: "Hackathon Submission Deadline",
-    description: "Final project submissions.",
+    description: ["Final project submissions."],
     date: "12 JAN 2027 (11:59 PM SGT)",
   },
   {
     title: "Demo Day",
-    description:
-      "Hackathon judging & finalist selection (finalists to be announced on Demo Day)\nPanel sharings\nFinalist presentations & judging\nPrize presentation\nSponsor booths",
+    description: [
+      "Hackathon judging & finalist selection (finalists to be announced on Demo Day)",
+      "Panel sharings",
+      "Finalist presentations & judging",
+      "Prize presentation",
+      "Sponsor booths",
+    ],
+    note: "*Lunch will be provided for all participants on Demo Day",
     date: "13 JAN 2027",
   },
 ];
@@ -79,34 +87,40 @@ const Timeline = () => {
       </div>
 
       {isVisible && (
-        <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent">
+        <div className="max-w-3xl mx-auto px-4">
           {timelineItems.map((item, index) => (
-            <div
-              key={index}
-              className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group"
-            >
-              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#F5A202] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_4px_14px_rgba(0,0,0,0.6)]"></div>
+            <Reveal key={index} delay={index * 100}>
+              <div className="flex gap-5 md:gap-8 group">
+                {/* Rail: dot (aligned with the date line) + connecting line */}
+                <div className="flex flex-col items-center shrink-0 w-8">
+                  <div className="mt-[2.125rem] w-8 h-8 rounded-full bg-[#F5A202] border-4 border-[#102B71] shadow-[0_4px_14px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-125" />
+                  {index < timelineItems.length - 1 && (
+                    <div className="flex-1 w-0.5 bg-slate-300/70 mt-2" />
+                  )}
+                </div>
 
-              <div
-                className={`relative w-[calc(100%-6rem)] md:w-[calc(50%-4rem)] bg-gradient-to-r bg-[#D9D9D9] p-8 rounded-lg border border-[#D9D9D9] shadow-[0_4px_10px_rgba(0,0,0,0.6)] 
-                ${index % 2 === 0 ? "ml-8" : "md:mr-8"} 
-                before:absolute before:content-[''] before:w-0 before:h-0 before:border-[32px] before:border-transparent 
-                ${
-                  index % 2 === 0
-                    ? "before:right-full before:border-r-[#D9D9D9]"
-                    : "before:right-full before:border-r-[#D9D9D9] md:before:left-full md:before:border-l-[#D9D9D9] md:before:border-r-0 md:before:right-0"
-                }  
-                before:top-1/2 before:-translate-y-1/2`}
-              >
-                <div className="text-3xl font-bold text-[#102B71] mb-2">
-                  {item.date}
+                <div
+                  className="flex-1 min-w-0 mb-8 bg-[#D9D9D9] p-8 rounded-lg border-l-8 border-l-[#F5A202] shadow-[0_4px_10px_rgba(0,0,0,0.6)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl"
+                >
+                  <div className="text-3xl font-bold text-[#102B71] mb-2">
+                    {item.date}
+                  </div>
+                  <div className="font-bold text-slate-900 mb-2">
+                    {item.title}
+                  </div>
+                  <ul className="text-slate-500 mb-4 list-disc list-inside space-y-1">
+                    {item.description.map((line, i) => (
+                      <li key={i}>{line}</li>
+                    ))}
+                  </ul>
+                  {item.note && (
+                    <div className="text-slate-500 text-sm italic -mt-2 mb-4">
+                      {item.note}
+                    </div>
+                  )}
                 </div>
-                <div className="font-bold text-slate-900 mb-2">
-                  {item.title}
-                </div>
-                <div className="text-slate-500 mb-4 whitespace-pre-line">{item.description}</div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       )}

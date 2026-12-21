@@ -46,9 +46,6 @@ const Footer: React.FC = () => {
           <a href="https://www.instagram.com/nusfintech" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <img src="/icons/instagram.svg" alt="Instagram" className="h-7 hover:opacity-60" />
           </a>
-          <a href="https://t.me/nusfintechpublic" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-            <img src="/icons/telegram.svg" alt="Telegram" className="h-6 hover:opacity-60" />
-          </a>
         </div>
 
         <div className="flex flex-col lg:flex-row items-center lg:space-y-0">

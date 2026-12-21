@@ -30,6 +30,17 @@ export default async function Page({ params }: { params: { day: string } }) {
       ) : (
         <p className="text-2xl text-center text-white font-semibold mt-12">To be released</p>
       )}
+
+      <div className="flex justify-center mt-12">
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdYigIenitiWWPKj7WvBi8ZvRkjEzXI27pg9vQ9pYxDKEznDg/viewform?usp=dialog"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-[#FFA200] text-[#0B2858] font-bold text-lg rounded-full px-10 py-4 shadow-md hover:brightness-95 transition"
+        >
+          Register Your Interest Here!
+        </a>
+      </div>
     </div>
   );
   // return ( //TODO: change back when workshop data is set

@@ -10,7 +10,7 @@ interface AboutSectionProps {
 
 const AboutSection: React.FC<AboutSectionProps> = ({ title, imageURL, content, children }) => {
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md mb-4 flex flex-col md:flex-row items-center justify-center relative">
+    <div className="bg-white p-6 rounded-lg shadow-md mb-4 flex flex-col md:flex-row items-center justify-center relative transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
       <div className="md:w-1/3 max-w-full mb-4 md:mb-0 md:mr-6 text-gray-700 flex items-center">
         <Image
           src={imageURL}
