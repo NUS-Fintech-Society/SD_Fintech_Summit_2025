@@ -16,18 +16,22 @@ export default async function Page() {
       {/* Panels Section */}
       <h2 className="text-xl text-center text-white font-semibold mb-4">
         <div className="[text-shadow:_4px_3px_0px_#000000] text-3xl">
-          {"PANEL DISCUSSION"}
+          {"PANEL SHARINGS"}
         </div>
       </h2>
 
-      <PanelList panels={panels} />
+      {panels.length > 0 ? (
+        <PanelList panels={panels} />
+      ) : (
+        <p className="text-2xl text-center text-white font-semibold mt-12">To be released</p>
+      )}
     </div>
   );
 }
 
 function getPanelDayString(): string {
   // change this to the actual date of the panel day
-  return "9 Jan 2026";
+  return "13 Jan 2027";
 }
 
 async function getPanelsAsync() {

@@ -22,10 +22,14 @@ export default async function Page({ params }: { params: { day: string } }) {
       {/* Workshops Section */}
       <h2 className="text-xl text-center text-white font-semibold mb-4">
         <div className="[text-shadow:_4px_3px_0px_#000000] text-3xl">
-          {"ONLINE WORKSHOPS"} {/* Show the dynamic workshop type */}
+          {"WORKSHOPS, PANEL DISCUSSIONS & TALKS"}
         </div>
       </h2>
-      <WorkshopList workshops={workshops} />
+      {workshops.length > 0 ? (
+        <WorkshopList workshops={workshops} />
+      ) : (
+        <p className="text-2xl text-center text-white font-semibold mt-12">To be released</p>
+      )}
     </div>
   );
   // return ( //TODO: change back when workshop data is set
@@ -39,8 +43,8 @@ export default async function Page({ params }: { params: { day: string } }) {
 
 function getDayString(day: string): string {
   const dayMappings: Record<string, string> = {
-    "day1": "5 Jan 2026",
-    "day2": "6 Jan 2026",
+    "day1": "11 Jan 2027",
+    "day2": "12 Jan 2027",
   };
   return dayMappings[day] || day;
 }

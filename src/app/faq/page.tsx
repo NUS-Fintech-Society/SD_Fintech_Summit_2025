@@ -28,7 +28,7 @@ export default function Page() {
         </div>
         <div className="flex justify-center lg:justify-end mb-[-4rem] lg:my-[-10rem]">
           <Image
-            src="/HomeLogoFull.png"
+            src="/SummitLogo2027.png"
             alt="Fintech Summit Logo"
             width={500}
             height={500}
@@ -38,7 +38,7 @@ export default function Page() {
               className="text-4xl lg:text-5xl my-4 md:mb-6 lg:mb-8 mt-12 font-bold"
               style={{ color: "#6c93d6" }}
             >
-              Opening Ceremony
+              Virtual Opening Day
             </h2>
         <FaqAccordion items={mockData.openingCeremony} />
         <h2
@@ -52,7 +52,7 @@ export default function Page() {
           className="text-4xl lg:text-5xl mb-4 md:mb-6 lg:mb-8 mt-8 font-bold"
           style={{ color: "#6c93d6" }}
         >
-          Workshops
+          Workshops, Panel Discussions & Talks
         </h2>
         <FaqAccordion items={mockData.workshops} />
         <h2

@@ -11,44 +11,35 @@ type TimelineItemType = {
 
 const timelineItems: TimelineItemType[] = [
   {
-    title: "Registration Period",
-    description: "Open for both individual and team sign-ups.",
-    date: "15 DEC 2025 - 01 JAN 2026",
+    title: "Registrations Open",
+    description: "Open for teams of 2-3 members.",
+    date: "20 DEC 2026",
   },
   {
-    title: "Online Workshops",
-    description: "Technical, product, and FinTech-related (open to all).",
-    date: "05-06 JAN 2026",
+    title: "Registrations Close",
+    description: "Last day to sign up for the hackathon.",
+    date: "07 JAN 2027",
   },
   {
-    title: "Opening Day",
-    description: "Problem statements release & Opening Ceremony (Physical, COM3 MPH).",
-    date: "07 JAN 2026",
+    title: "Virtual Opening Day",
+    description: "Hackathon problem statements released.",
+    date: "08 JAN 2027",
   },
   {
-    title: "Hackathon",
-    description: "Ideation and prototyping.",
-    date: "07-09 JAN 2026",
+    title: "Workshops, Panel Discussions & Talks",
+    description: "Two days of workshops, panel discussions and talks.",
+    date: "11-12 JAN 2027",
   },
   {
-    title: "Submission Deadline",
-    description: "Final project submissions (morning).",
-    date: "09 JAN 2026 (Morning)",
+    title: "Hackathon Submission Deadline",
+    description: "Final project submissions.",
+    date: "12 JAN 2027 (11:59 PM SGT)",
   },
   {
-    title: "Panel Discussions",
-    description: "FinTech and product talks (open to all participants).",
-    date: "09 JAN 2026 (Midday)",
-  },
-  {
-    title: "Career Booth Fest + Finalist Demo Day",
-    description: "Company booths and finalist demos (Physical, COM3 MPH).",
-    date: "09 JAN 2026 (Afternoon)",
-  },
-  {
-    title: "Awards Ceremony & Networking",
-    description: "Prize presentation, networking, and afterparty.",
-    date: "09 JAN 2026 (Evening)",
+    title: "Demo Day",
+    description:
+      "Hackathon judging & finalist selection (finalists to be announced on Demo Day)\nPanel sharings\nFinalist presentations & judging\nPrize presentation\nSponsor booths",
+    date: "13 JAN 2027",
   },
 ];
 

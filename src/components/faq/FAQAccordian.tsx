@@ -2,6 +2,9 @@
 import { useState } from "react";
 import { FaPlus, FaMinus, FaMinusCircle, FaPlusCircle } from "react-icons/fa";
 import { FAQItemProps } from "./FAQItem";
+import { devpostLink } from "../summitLinks";
+
+const devpostText = devpostLink ? `(${devpostLink})` : "(Link TBC)";
 
 export const FaqAccordion = ({ items }: { items: FAQItemProps[] }) => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -55,43 +58,43 @@ export const mockData: Record<
     {
       question: "How do we sign up?",
       answer:
-        "You can indicate your attendance in the registration form. All teams are required to attend, except for international teams (i.e. Teams not based in Singapore).",
+        "You can indicate your attendance during registration.",
     },
     {
-      question: "What can I expect for the opening ceremony?",
+      question: "What can I expect for the virtual opening day?",
       answer:
-        "A panel discussion as well as breakout rooms for each problem challenge where participants can check 1 to 1 with the judges/mentors! There’ll also be free goodies for everyone as well!",
+        "The opening day will be held virtually on 8 January 2027. The hackathon problem statements will be released on the same day.",
     },
   ],
   hackathon: [
     {
       question: "Who is eligible to take part in the hackathon?",
       answer:
-        "NUS Fintech Summit 2026 is open to all tertiary students across the globe.",
+        "NUS Fintech Summit 2027 is open to all tertiary students across the globe.",
     },
     {
       question: "Are there any requirements for the hackathon team formation?",
       answer:
-        "The team should consist of 3-5 members from any tertiary institute. Please appoint a Team Lead to be the main point of contact throughout the hackathon.",
+        "The team should consist of 2-3 members from any tertiary institute. Please appoint a Team Lead to be the main point of contact throughout the hackathon.",
     },
     {
       question: "How do we sign up for the hackathon?",
       answer:
-        "Registration for the NUS Fintech Summit 2026 hackathon opens from 15–31 December 2025. You may sign up individually or as a team using the registration link provided on our official channels.",
+        `Registration for the NUS Fintech Summit 2027 hackathon is open from 20 December 2026 to 7 January 2027. Please sign up as a team of 2-3 members via our devpost. ${devpostText}`,
     },
     {
       question: "Will the hackathon be conducted remotely?",
       answer:
-        "The hackathon will be conducted remotely with the exception of opening ceremony and demo day. International finalists are encouraged, if possible, to be present physically.",
+        "The hackathon will be conducted remotely with the exception of demo day on 13 January 2027. International finalists are encouraged, if possible, to be present physically.",
     },
     {
       question: "Where do we submit our files for the hackathon?",
-      answer: "You may submit your files via our devpost. (https://nus-fintech-summit-2026.devpost.com/)", //TODO update devpost
+      answer: `You may submit your files via our devpost by 12 January 2027, 11:59 PM SGT. ${devpostText}`,
     },
     {
       question: "What is the judging criteria and submission requirements?",
       answer:
-        "You may refer to our devpost. (https://nus-fintech-summit-2026.devpost.com/)", //TODO update devpost
+        `You may refer to our devpost. ${devpostText}`,
     },
     {
       question: "What does it cost?",
@@ -106,28 +109,28 @@ export const mockData: Record<
   workshops: [
     {
       question: "How do we sign-up?",
-      answer: "You may signup for the workshops through the Workshops tab on this website.",
+      answer: "Sign-up details will be released on this website.",
     },
     {
-      question: "Can I attend the workshop virtually?",
+      question: "When are the workshops, panel discussions and talks?",
       answer:
-        "Workshops on 5 and 6 January 2026 will be held fully in person at NUS COM3 MPH. Virtual attendance is not available.",
+        "They will be held on 11 and 12 January 2027.",
     },
     {
-      question: "Are the workshops compulsory for hackathon participants?",
+      question: "Are the workshops, panel discussions and talks compulsory for hackathon participants?",
       answer:
-        "Workshops are not compulsory for hackathon participants. These are meant to provide participants with insights on the developments within the Fintech space.",
+        "The workshops, panel discussions and talks are not compulsory for hackathon participants. These are meant to provide participants with insights on the developments within the Fintech space.",
     },
     {
       question:
-        "If I am not participating in the hackathon, can I still sign up for any of the workshops?",
+        "If I am not participating in the hackathon, can I still sign up for any of the workshops, panel discussions and talks?",
       answer:
-        "Yes, the workshops are open to all tertiary students and public.",
+        "Yes, they are open to all tertiary students and public.",
     },
     {
-      question: "How many workshops can I sign up for?",
+      question: "How many sessions can I sign up for?",
       answer:
-        "There is no limit to the number of workshops you can sign up for.",
+        "There is no limit to the number of sessions you can sign up for.",
     },
   ],
   demo: [
@@ -139,7 +142,7 @@ export const mockData: Record<
       question:
         "Must all hackathon finalists be physically present at the venue?",
       answer:
-        "Yes, all finalist teams must be physically present on 9 January 2026 for Final Demo Day presentations.",
+        "Yes, all finalist teams must be physically present on 13 January 2027 for Final Demo Day presentations. Finalists will be announced on Demo Day.",
     },
   ],
   afterEventParty: [

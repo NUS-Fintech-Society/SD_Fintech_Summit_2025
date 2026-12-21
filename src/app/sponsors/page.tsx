@@ -1,25 +1,25 @@
 import React from 'react';
 import SponsorSection from '../../components/sponsors/SponsorSection';
+import { Sponsor } from '../../components/sponsors/SponsorList';
 
 const Sponsors = () => {
-    const goldSponsors = [
-        { name: "Blockchain for Good", imgSrc: "/sponsors/BlockchainGood.png", link: "https://www.blockchainforgood.xyz" },
-        { name: "GSR", imgSrc: "/sponsors/GSR.jpg", link: "https://www.gsr.io" },
-        { name: "Flowdesk", imgSrc: "/sponsors/Flowdesk.png", link: "https://flowdesk.co" },
-    ];
     const platinumSponsors = [
-        { name: "Ripple", imgSrc: "/sponsors/Ripple.png", link: "https://ripple.com" }
+        { name: "Ripple", imgSrc: "/sponsors/RippleTrimmed.png", link: "https://ripple.com" },
+        { name: "Tiger Brokers", imgSrc: "/sponsors/TigerBrokers.png", link: "https://www.tigerbrokers.com.sg" },
     ];
+    // Add the gold sponsors here once confirmed: the section shows up by itself.
+    const goldSponsors: Sponsor[] = [];
     const silverSponsors = [
-        { name: "Metacamp", imgSrc: "/sponsors/Metacamp2.png", link: "https://www.metacamp.sg/"}
+        { name: "Squarepoint", imgSrc: "/sponsors/Squarepoint.png", link: "https://www.squarepoint-capital.com" },
     ];
-    const communityPartners = [
-        // { name: "Builderdao", imgSrc: "/sponsors/Builderdao.png", link: "https://buidlerdao.xyz/" },
-        // { name: "Gigdao", imgSrc: "/sponsors/Gigdao.png", link: "https://gigdao.io" },
-        { name: "Moledao", imgSrc: "/sponsors/Moledao.png", link: "https://moledao.io" },
-        // { name: "Seegrowth", imgSrc: "/sponsors/Seegrowth.png", link: "https://seegrowth.framer.website/" },
-        { name: "Animoca Brands", imgSrc: "/sponsors/animoca.png", link: "https://www.animocabrands.com/" },
-        { name: "Singapore Fintech Youth Chapter", imgSrc: "/sponsors/syfc.png", link: "https://www.fintechyouth.org/" },
+    const communitySponsors: Sponsor[] = [
+        { name: "Helicap", imgSrc: "/sponsors/Helicap.png", link: "https://www.helicap.com" },
+        { name: "Open Government Products", imgSrc: "/sponsors/OpenGovernmentProducts.png", link: "https://www.open.gov.sg" },
+        { name: "021Lab", imgSrc: "/sponsors/021Lab.png", link: "https://021lab.xyz" },
+        { name: "Team1", imgSrc: "/sponsors/Team1.png", link: "https://www.team1.network" },
+        { name: "Aspire", imgSrc: "/sponsors/Aspire.png", link: "https://aspireapp.com" },
+        { name: "GIG DAO", imgSrc: "/sponsors/Gigdao.png", link: "https://www.gigdao.io" },
+        { name: "eFinancialCareers", imgSrc: "/sponsors/eFinancialCareers.png", link: "https://www.efinancialcareers.sg" },
     ];
 
     return (
@@ -33,14 +33,16 @@ const Sponsors = () => {
                 <div className="flex-grow order-1 lg:order-1">
                     <SponsorSection title="Platinum" sponsors={platinumSponsors} />
                 </div>
-                <div className="flex-grow order-2 lg:order-2">
-                    <SponsorSection title="Gold" sponsors={goldSponsors} />
-                </div>
+                {goldSponsors.length > 0 && (
+                    <div className="flex-grow order-2 lg:order-2">
+                        <SponsorSection title="Gold" sponsors={goldSponsors} />
+                    </div>
+                )}
                 <div className="flex-grow order-3 lg:order-3">
                     <SponsorSection title="Silver" sponsors={silverSponsors} />
                 </div>
                 <div className="flex-grow order-4 lg:order-4">
-                    <SponsorSection title="Community Partners" sponsors={communityPartners} />
+                    <SponsorSection title="Community Sponsors" sponsors={communitySponsors} />
                 </div>
             </div>
         </div>
