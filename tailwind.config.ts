@@ -23,6 +23,16 @@ const config: Config = {
       spacing: {
         'space-1st': '16px', // Custom margin for 1st prize card
       },
+      keyframes: {
+        shimmer: {
+          '0%': { transform: 'translateX(-150%)' },
+          '40%': { transform: 'translateX(150%)' },
+          '100%': { transform: 'translateX(150%)' },
+        },
+      },
+      animation: {
+        shimmer: 'shimmer 3s ease-in-out infinite',
+      },
     },
   },
   plugins: [],

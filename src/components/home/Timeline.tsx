@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import Reveal from '../ui/Reveal';
 
 type TimelineItemType = {
   title: string;
@@ -83,37 +84,44 @@ const Timeline = () => {
       {isVisible && (
         <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent">
           {timelineItems.map((item, index) => (
-            <div
-              key={index}
-              className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group"
-            >
-              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[#F5A202] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_4px_14px_rgba(0,0,0,0.6)]"></div>
-
+            <Reveal key={index} delay={index * 100}>
               <div
-                className={`relative w-[calc(100%-6rem)] md:w-[calc(50%-4rem)] bg-gradient-to-r bg-[#D9D9D9] p-8 rounded-lg border border-[#D9D9D9] shadow-[0_4px_10px_rgba(0,0,0,0.6)] 
-                ${index % 2 === 0 ? "ml-8" : "md:mr-8"} 
-                before:absolute before:content-[''] before:w-0 before:h-0 before:border-[32px] before:border-transparent 
-                ${
-                  index % 2 === 0
-                    ? "before:right-full before:border-r-[#D9D9D9]"
-                    : "before:right-full before:border-r-[#D9D9D9] md:before:left-full md:before:border-l-[#D9D9D9] md:before:border-r-0 md:before:right-0"
-                }  
-                before:top-1/2 before:-translate-y-1/2`}
+                className={`relative flex items-center justify-between md:justify-normal group ${
+                  index % 2 !== 0 ? "md:flex-row-reverse" : ""
+                }`}
               >
-                <div className="text-3xl font-bold text-[#102B71] mb-2">
-                  {item.date}
-                </div>
-                <div className="font-bold text-slate-900 mb-2">
-                  {item.title}
-                </div>
-                <div className="text-slate-500 mb-4 whitespace-pre-line">{item.description}</div>
-                {item.note && (
-                  <div className="text-slate-500 text-sm italic -mt-2 mb-4">
-                    {item.note}
+                <div
+                  className={`flex items-center justify-center w-8 h-8 rounded-full bg-[#F5A202] shrink-0 md:order-1 shadow-[0_4px_14px_rgba(0,0,0,0.6)] ${
+                    index % 2 === 0 ? "md:-translate-x-1/2" : "md:translate-x-1/2"
+                  }`}
+                ></div>
+
+                <div
+                  className={`relative w-[calc(100%-6rem)] md:w-[calc(50%-4rem)] bg-gradient-to-r bg-[#D9D9D9] p-8 rounded-lg border border-[#D9D9D9] shadow-[0_4px_10px_rgba(0,0,0,0.6)] transition-all duration-300 hover:scale-105 hover:shadow-xl
+                  ${index % 2 === 0 ? "ml-8" : "md:mr-8"}
+                  before:absolute before:content-[''] before:w-0 before:h-0 before:border-[32px] before:border-transparent
+                  ${
+                    index % 2 === 0
+                      ? "before:right-full before:border-r-[#D9D9D9]"
+                      : "before:right-full before:border-r-[#D9D9D9] md:before:left-full md:before:border-l-[#D9D9D9] md:before:border-r-0 md:before:right-0"
+                  }
+                  before:top-1/2 before:-translate-y-1/2`}
+                >
+                  <div className="text-3xl font-bold text-[#102B71] mb-2">
+                    {item.date}
                   </div>
-                )}
+                  <div className="font-bold text-slate-900 mb-2">
+                    {item.title}
+                  </div>
+                  <div className="text-slate-500 mb-4 whitespace-pre-line">{item.description}</div>
+                  {item.note && (
+                    <div className="text-slate-500 text-sm italic -mt-2 mb-4">
+                      {item.note}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       )}

@@ -2,13 +2,15 @@
 
 import React from 'react';
 import CircleCapsuleBanner from '../ui/home/CircleCapsuleBanner';
+import Reveal from '../ui/Reveal';
 import { devpostLink, summitTelegramLink, telegramLink } from '../summitLinks';
 
 const Joining: React.FC = () => {
   return (
     <div className="flex flex-col items-center justify-center p-4 mt-4 mb-4">
       <CircleCapsuleBanner title="Joining the Hackathon" />
-      <div className="bg-[#0B2858] text-[#FFA200] w-full sm:w-10/12 lg:w-9/12 min-h-28 rounded-md p-4 text-lg leading-relaxed text-[#0B2858] shadow-md">
+      <Reveal className="w-full sm:w-10/12 lg:w-9/12">
+      <div className="bg-[#0B2858] text-[#FFA200] w-full min-h-28 rounded-md p-4 text-lg leading-relaxed text-[#0B2858] shadow-md">
         <p className="text-justify text-[#FFA200] mb-4">
           Teams will first register for the hackathon and choose the track they wish to join.
         </p>
@@ -27,7 +29,7 @@ const Joining: React.FC = () => {
               href={devpostLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-6 py-2 bg-[#FFA200] text-[#0B2858] font-semibold rounded-lg hover:bg-[#cc8400]"
+              className="inline-block px-6 py-2 bg-[#FFA200] text-[#0B2858] font-semibold rounded-lg transition-transform duration-200 hover:bg-[#cc8400] hover:scale-105"
             >
               Register Here
             </a>
@@ -45,7 +47,7 @@ const Joining: React.FC = () => {
             href={telegramLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block px-6 py-2 bg-[#FFA200] text-[#0B2858] font-semibold rounded-lg hover:bg-[#cc8400]"
+            className="inline-block px-6 py-2 bg-[#FFA200] text-[#0B2858] font-semibold rounded-lg transition-transform duration-200 hover:bg-[#cc8400] hover:scale-105"
           >
             NUS Fintech Community Channel
           </a>
@@ -53,12 +55,13 @@ const Joining: React.FC = () => {
             href={summitTelegramLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block px-6 py-2 bg-[#FFA200] text-[#0B2858] font-semibold rounded-lg hover:bg-[#cc8400]"
+            className="inline-block px-6 py-2 bg-[#FFA200] text-[#0B2858] font-semibold rounded-lg transition-transform duration-200 hover:bg-[#cc8400] hover:scale-105"
           >
             Summit 2027 Group Chat
           </a>
         </div>
       </div>
+      </Reveal>
     </div>
   );
 };

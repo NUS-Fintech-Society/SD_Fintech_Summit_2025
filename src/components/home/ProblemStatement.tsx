@@ -1,5 +1,6 @@
 import React from "react";
 import DoubleCapsuleBanner from "../ui/home/DoubleCapsuleBanner";
+import Reveal from "../ui/Reveal";
 
 const PLACEHOLDER_TEXT = "To be released on 8 January 2027.";
 
@@ -15,7 +16,7 @@ const CompanyProblemSection: React.FC<CompanyProblemSectionProps> = ({
   statements,
 }) => {
   return (
-    <div className="flex flex-col items-center w-full sm:w-10/12 lg:w-5/12 bg-[#F9F9F9] rounded-md shadow-md border-2 border-[#E5E5E5] p-6 space-y-4">
+    <div className="flex flex-col items-center w-full h-full bg-[#F9F9F9] rounded-md shadow-md border-2 border-[#E5E5E5] p-6 space-y-4 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#F5A202]">
       <div className="relative w-full h-20 max-w-[200px]">
         <img src={logoSrc} alt={name} className="object-contain w-full h-full" />
       </div>
@@ -44,16 +45,20 @@ const ProblemStatement: React.FC = () => {
     <div className="flex flex-col items-center justify-center p-4 my-4">
       <DoubleCapsuleBanner title="Problem Statement" />
       <div className="flex flex-col lg:flex-row items-stretch justify-center gap-6 w-full mt-12">
-        <CompanyProblemSection
-          name="Ripple"
-          logoSrc="/sponsors/RippleTrimmed.png"
-          statements={[PLACEHOLDER_TEXT, PLACEHOLDER_TEXT]}
-        />
-        <CompanyProblemSection
-          name="Tiger Brokers"
-          logoSrc="/sponsors/TigerBrokers.png"
-          statements={[PLACEHOLDER_TEXT]}
-        />
+        <Reveal className="w-full sm:w-10/12 lg:w-5/12">
+          <CompanyProblemSection
+            name="Ripple"
+            logoSrc="/sponsors/RippleTrimmed.png"
+            statements={[PLACEHOLDER_TEXT, PLACEHOLDER_TEXT]}
+          />
+        </Reveal>
+        <Reveal delay={120} className="w-full sm:w-10/12 lg:w-5/12">
+          <CompanyProblemSection
+            name="Tiger Brokers"
+            logoSrc="/sponsors/TigerBrokers.png"
+            statements={[PLACEHOLDER_TEXT]}
+          />
+        </Reveal>
       </div>
     </div>
   );
