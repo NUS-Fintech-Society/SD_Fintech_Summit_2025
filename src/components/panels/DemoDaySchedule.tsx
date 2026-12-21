@@ -7,6 +7,11 @@ import {
   spanningScheduleItems,
 } from "./scheduleData";
 
+const findRowIndex = (cellId: string) =>
+  demoDaySchedule.findIndex((row) =>
+    row.cells.some((cell) => cell.id === cellId)
+  );
+
 const DemoDaySchedule: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -19,7 +24,7 @@ const DemoDaySchedule: React.FC = () => {
       className="grid gap-x-4 sm:gap-x-6 w-full"
       style={{ gridTemplateColumns: "1fr 110px" }}
     >
-      {/* Continuous connecting line behind the sequential items */}
+      {/* Continuous connecting line behind the sequential rows */}
       <div
         style={{
           gridColumn: 1,
@@ -30,77 +35,82 @@ const DemoDaySchedule: React.FC = () => {
         <div className="absolute left-[7px] top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#F5A202]/20 via-[#F5A202] to-[#F5A202]/20" />
       </div>
 
-      {demoDaySchedule.map((item, index) => {
-        const isExpandable = !!item.details;
-        const isExpanded = expandedId === item.id;
+      {demoDaySchedule.map((row, index) => (
+        <div
+          key={row.time + index}
+          style={{ gridColumn: 1, gridRow: index + 1 }}
+          className="relative pl-8 pb-8 last:pb-0"
+        >
+          <span className="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-[#F5A202] ring-4 ring-[#102A71]" />
 
-        return (
+          <p className="text-sm font-bold text-[#F5A202] mb-1">{row.time}</p>
+
           <div
-            key={item.id}
-            style={{ gridColumn: 1, gridRow: index + 1 }}
-            className="relative pl-8 pb-8 last:pb-0"
+            className={`grid gap-3 ${
+              row.cells.length > 1 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
+            }`}
           >
-            <span className="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-[#F5A202] ring-4 ring-[#102A71]" />
+            {row.cells.map((cell) => {
+              const isExpandable = !!cell.details;
+              const isExpanded = expandedId === cell.id;
 
-            <p className="text-sm font-bold text-[#F5A202] mb-1">
-              {item.time}
-            </p>
+              return (
+                <div
+                  key={cell.id}
+                  className="bg-white rounded-md shadow-md overflow-hidden"
+                >
+                  <div
+                    className={`flex items-center gap-3 p-4 ${
+                      isExpandable ? "cursor-pointer" : ""
+                    }`}
+                    onClick={isExpandable ? () => toggle(cell.id) : undefined}
+                  >
+                    {cell.logoSrc && (
+                      <img
+                        src={cell.logoSrc}
+                        alt={cell.title}
+                        className="h-8 w-20 object-contain shrink-0"
+                      />
+                    )}
+                    <div className="flex-1">
+                      <p className="font-bold text-[#0B2858]">{cell.title}</p>
+                      {cell.note && (
+                        <p className="text-sm text-gray-600">{cell.note}</p>
+                      )}
+                    </div>
+                    {isExpandable && (
+                      <span className="text-gray-500 shrink-0">
+                        {isExpanded ? <FaChevronUp /> : <FaChevronDown />}
+                      </span>
+                    )}
+                  </div>
 
-            <div className="bg-white rounded-md shadow-md overflow-hidden">
-              <div
-                className={`flex items-center gap-3 p-4 ${
-                  isExpandable ? "cursor-pointer" : ""
-                }`}
-                onClick={isExpandable ? () => toggle(item.id) : undefined}
-              >
-                {item.logoSrc && (
-                  <img
-                    src={item.logoSrc}
-                    alt={item.title}
-                    className="h-8 w-20 object-contain shrink-0"
-                  />
-                )}
-                <div className="flex-1">
-                  <p className="font-bold text-[#0B2858]">{item.title}</p>
-                  {item.note && (
-                    <p className="text-sm text-gray-600">{item.note}</p>
+                  {isExpandable && isExpanded && cell.details && (
+                    <div className="px-4 pb-4 pt-2 border-t border-gray-100 text-[#0B2858] space-y-2">
+                      <p className="font-semibold">{cell.details.topic}</p>
+                      <p className="text-sm text-gray-700">
+                        Venue: {cell.details.venue}
+                      </p>
+                      <p className="text-sm text-gray-700">
+                        Speakers: {cell.details.speakers.join(", ")}
+                      </p>
+                      {cell.details.synopsis && (
+                        <p className="text-sm text-gray-700 leading-relaxed">
+                          {cell.details.synopsis}
+                        </p>
+                      )}
+                    </div>
                   )}
                 </div>
-                {isExpandable && (
-                  <span className="text-gray-500 shrink-0">
-                    {isExpanded ? <FaChevronUp /> : <FaChevronDown />}
-                  </span>
-                )}
-              </div>
-
-              {isExpandable && isExpanded && item.details && (
-                <div className="px-4 pb-4 pt-2 border-t border-gray-100 text-[#0B2858] space-y-2">
-                  <p className="font-semibold">{item.details.topic}</p>
-                  <p className="text-sm text-gray-700">
-                    Venue: {item.details.venue}
-                  </p>
-                  <p className="text-sm text-gray-700">
-                    Speakers: {item.details.speakers.join(", ")}
-                  </p>
-                  {item.details.synopsis && (
-                    <p className="text-sm text-gray-700 leading-relaxed">
-                      {item.details.synopsis}
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
+              );
+            })}
           </div>
-        );
-      })}
+        </div>
+      ))}
 
       {spanningScheduleItems.map((span) => {
-        const startIndex = demoDaySchedule.findIndex(
-          (i) => i.id === span.spanFromId
-        );
-        const endIndex = demoDaySchedule.findIndex(
-          (i) => i.id === span.spanToId
-        );
+        const startIndex = findRowIndex(span.spanFromId);
+        const endIndex = findRowIndex(span.spanToId);
 
         return (
           <div
