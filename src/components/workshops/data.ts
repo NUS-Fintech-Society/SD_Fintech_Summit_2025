@@ -54,7 +54,7 @@ export const workshopsMockData: Record<string, IWorkShop[]> = {
       venue: "To be released on a later date.",
       imageSrc: "/sponsors/OpenGovernmentProducts.png",
       imageAlt: "Open Government Products (OGP)",
-      title: "Fireside Chat featuring its PaySG team",
+      title: "Fireside Chat with OGP's PaySG team",
       company: "Open Government Products (OGP)",
       description: "",
       speakers: ["Mahirah Law (Senior Product Ops Specialist)"],
