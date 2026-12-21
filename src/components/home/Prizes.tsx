@@ -15,13 +15,13 @@ const Prizes: React.FC = () => {
       <DoubleCapsuleBanner title="Prizes per Problem Statement" />
 
       {/* Prizes Container */}
-      <div className="flex flex-col sm:flex-row items-center sm:items-end justify-center w-full max-w-2xl mt-8 space-y-0 sm:space-y-0 sm:space-x-4">
+      <div className="flex flex-col sm:flex-row items-center sm:items-end justify-center w-full max-w-2xl mt-8 gap-12 sm:gap-4">
         {prizes.map((prize, index) => (
           <Reveal
             key={index}
             delay={index * 120}
             className={`w-full sm:w-1/3 ${
-              prize.place === '1st' ? 'order-first sm:order-none mb-6 sm:mb-0' : ''
+              prize.place === '1st' ? 'order-first sm:order-none' : ''
             }`}
           >
             <div
