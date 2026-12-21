@@ -8,12 +8,14 @@ interface CompanyProblemSectionProps {
   name: string;
   logoSrc: string;
   statements: string[];
+  startNumber?: number;
 }
 
 const CompanyProblemSection: React.FC<CompanyProblemSectionProps> = ({
   name,
   logoSrc,
   statements,
+  startNumber,
 }) => {
   return (
     <div className="flex flex-col items-center w-full h-full bg-[#F9F9F9] rounded-md shadow-md border-2 border-[#E5E5E5] p-6 space-y-4 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-[#F5A202]">
@@ -27,9 +29,9 @@ const CompanyProblemSection: React.FC<CompanyProblemSectionProps> = ({
             key={i}
             className="bg-[#D9D9D9] w-full min-h-28 rounded-md p-4 text-lg leading-relaxed text-[#0B2858] shadow-md flex flex-col items-center justify-center text-center"
           >
-            {statements.length > 1 && (
+            {(statements.length > 1 || startNumber !== undefined) && (
               <span className="font-semibold mb-1">
-                Problem Statement {i + 1}
+                Problem Statement {(startNumber ?? 1) + i}
               </span>
             )}
             <span>{statement}</span>
@@ -57,6 +59,7 @@ const ProblemStatement: React.FC = () => {
             name="Tiger Brokers"
             logoSrc="/sponsors/TigerBrokers.png"
             statements={[PLACEHOLDER_TEXT]}
+            startNumber={3}
           />
         </Reveal>
       </div>
