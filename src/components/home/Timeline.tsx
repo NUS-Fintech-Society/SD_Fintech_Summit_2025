@@ -25,7 +25,7 @@ const timelineItems: TimelineItemType[] = [
   },
   {
     title: "Virtual Opening Day",
-    description: ["Hackathon problem statements released.", "Workshop on XRPL Development for Ripple Track."],
+    description: ["Hackathon problem statements released.", "Workshop on XRPL Development for Ripple Track.", "Last day to choose or switch your problem statement (11:59 PM SGT)."],
     note: "*More information will be released closer to the date.",
     date: "08 JAN 2027",
   },

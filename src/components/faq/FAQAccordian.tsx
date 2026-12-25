@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { FaPlus, FaMinus, FaMinusCircle, FaPlusCircle } from "react-icons/fa";
 import { FAQItemProps } from "./FAQItem";
-import { devpostLink } from "../summitLinks";
+import { devpostLink, problemStatementFormLink } from "../summitLinks";
 
 const devpostUrl = devpostLink || "https://nus-fintech-summit-2027.devpost.com/";
 const devpostLinkText = devpostLink ? `(${devpostLink})` : devpostUrl;
@@ -99,6 +99,29 @@ export const mockData: Record<
           Registration for the NUS Fintech Summit 2027 hackathon is open from
           21 December 2026 to 7 January 2027. Please sign up as a team of 2-3
           members via our devpost. {devpostNote}
+        </>
+      ),
+    },
+    {
+      question: "How do we choose our problem statement, and can we switch later?",
+      answer: (
+        <>
+          After registering, please indicate your team&apos;s choice through{" "}
+          {problemStatementFormLink ? (
+            <a
+              href={problemStatementFormLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-700 underline hover:text-blue-900"
+            >
+              this form
+            </a>
+          ) : (
+            "a form, which will be shared on this website once it is ready"
+          )}
+          . You may switch by editing your form response until 8 January 2027,
+          11:59 PM SGT. Choices will be final after that. Please edit your
+          existing response instead of submitting a new one.
         </>
       ),
     },
