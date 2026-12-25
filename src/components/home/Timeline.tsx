@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import Reveal from '../ui/Reveal';
 
 type TimelineItemType = {
   title: string;
   description: string[];
-  note?: string;
+  note?: React.ReactNode;
   date: string;
   link?: string;
 };
@@ -24,12 +25,25 @@ const timelineItems: TimelineItemType[] = [
   },
   {
     title: "Virtual Opening Day",
-    description: ["Hackathon problem statements released."],
+    description: ["Hackathon problem statements released.", "Workshop on XRPL Development for Ripple Track.", "Last day to choose or switch your problem statement (11:59 PM SGT)."],
+    note: "*More information will be released closer to the date.",
     date: "08 JAN 2027",
   },
   {
     title: "Workshops, Panel Discussions & Talks",
     description: ["Two days of workshops, panel discussions and talks."],
+    note: (
+      <>
+        View information{" "}
+        <Link
+          href="/workshops/day1"
+          className="underline font-semibold text-[#102B71] hover:text-[#F5A202] transition-colors"
+        >
+          here
+        </Link>
+        .
+      </>
+    ),
     date: "11-12 JAN 2027",
   },
   {

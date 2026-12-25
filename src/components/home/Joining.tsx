@@ -3,7 +3,7 @@
 import React from 'react';
 import CircleCapsuleBanner from '../ui/home/CircleCapsuleBanner';
 import Reveal from '../ui/Reveal';
-import { devpostLink, summitTelegramLink, telegramLink } from '../summitLinks';
+import { devpostLink, problemStatementFormLink, summitTelegramLink, telegramLink } from '../summitLinks';
 
 const Joining: React.FC = () => {
   return (
@@ -12,7 +12,10 @@ const Joining: React.FC = () => {
       <Reveal className="w-full sm:w-10/12 lg:w-9/12">
       <div className="bg-[#0B2858] text-[#FFA200] w-full min-h-28 rounded-md p-4 text-lg leading-relaxed text-[#0B2858] shadow-md">
         <p className="text-justify text-[#FFA200] mb-4">
-          Teams will first register for the hackathon and choose the track they wish to join.
+          Teams will first register for the hackathon, then choose the problem statement they wish to work on through {problemStatementFormLink ? <a href={problemStatementFormLink} target="_blank" rel="noopener noreferrer" className="underline">this form</a> : "a form, which will be shared here once it is ready"}. A synopsis of each problem statement is available above.
+        </p>
+        <p className="text-justify text-[#FFA200] mb-4">
+          Teams may switch to another problem statement by editing their form response until 8 January 2027, 11:59 PM SGT. Choices will be final after that.
         </p>
         <p className="text-justify text-[#FFA200] mb-4">
           To participate, you may form teams of 2-3 members. Additionally, every member is required to create a devpost account at <a href="https://devpost.com" target="_blank" rel="noopener noreferrer" className="underline">devpost.com</a> and join via the {devpostLink ? <a href={devpostLink} target="_blank" rel="noopener noreferrer" className="underline">Fintech Summit 2027 hackathon devpost site</a> : "Fintech Summit 2027 hackathon devpost site"}.
