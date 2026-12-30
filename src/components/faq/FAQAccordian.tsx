@@ -103,7 +103,7 @@ export const mockData: Record<
       ),
     },
     {
-      question: "How do we choose our problem statement, and can we switch later?",
+      question: "How do we choose our problem statement(s), and can we switch later?",
       answer: (
         <>
           After registering, please indicate your team&apos;s choice through{" "}
@@ -119,9 +119,11 @@ export const mockData: Record<
           ) : (
             "a form, which will be shared on this website once it is ready"
           )}
-          . You may switch by editing your form response until 8 January 2027,
-          11:59 PM SGT. Choices will be final after that. Please edit your
-          existing response instead of submitting a new one.
+          . Each team may take on up to two problem statements: one from Ripple
+          and one from Tiger Brokers. You may change your choices by editing
+          your form response until 8 January 2027, 11:59 PM SGT. Choices will be
+          final after that. Please edit your existing response instead of
+          submitting a new one.
         </>
       ),
     },
