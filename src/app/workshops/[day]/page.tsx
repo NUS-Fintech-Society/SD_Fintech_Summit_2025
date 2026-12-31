@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { workshopsMockData } from "@/components/workshops/data";
 import { panelsMockData } from "@/components/panels/panelsData"; // Import panels mock data
 import RegisterButton from "@/components/workshops/RegisterButton";
@@ -9,6 +10,11 @@ export default async function Page({ params }: { params: { day: string } }) {
   const day = params.day;
   const workshops = await getWorkshopsAsync(day);
   const panels = panelsMockData[day] || []; // Get panels for the day, default to empty array if no panels exist
+  const otherDays: Record<string, { slug: string; label: string }> = {
+    day1: { slug: "day2", label: "12 Jan" },
+    day2: { slug: "day1", label: "11 Jan" },
+  };
+  const otherDay = otherDays[day];
 
   return (
     <div className="bg-custom-background min-h-screen p-8">
@@ -41,6 +47,17 @@ export default async function Page({ params }: { params: { day: string } }) {
           Register Your Interest Here!
         </a>
       </div>
+
+      {otherDay && (
+        <div className="flex justify-center mt-6">
+          <Link
+            href={`/workshops/${otherDay.slug}`}
+            className="text-white font-semibold text-lg underline underline-offset-4 hover:text-[#FFA200] transition"
+          >
+            View lineup for {otherDay.label}
+          </Link>
+        </div>
+      )}
     </div>
   );
   // return ( //TODO: change back when workshop data is set

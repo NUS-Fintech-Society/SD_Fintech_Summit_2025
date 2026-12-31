@@ -46,7 +46,7 @@ export const demoDaySchedule: ScheduleRow[] = [
         title: "Ripple Panel Discussion",
         logoSrc: "/sponsors/RippleTrimmed.png",
         details: {
-          topic: "Agentic Payments",
+          topic: "University research and blockchain innovation in academia",
           venue: "NUS COM3 MPH",
           speakers: ["TBC"],
         },
